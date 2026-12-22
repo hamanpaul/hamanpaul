@@ -51,7 +51,7 @@ flowchart LR
 |---|---|
 | 同一件工作，agent 直接操作 raw tty 花了 serialwrap 的約 2.1 倍時間、2.3 倍 tokens（[來源](https://github.com/hamanpaul/serialwrap#core-features)） | 只測過一次（n=1），只能看方向 |
 | liu-kai Android 的行覆蓋率 97.69%、分支 87.85%（[來源](https://github.com/hamanpaul/liu-kai/blob/main/RELEASES.md)） | 100% 門檻沒過，紀錄保留為 FAIL |
-| thala 與直接派 subagent 的 5 組配對中，完成度較好（[來源](https://github.com/hamanpaul/paulsha-thala/blob/main/docs/m5-exit-report.md)） | 成本是 2.9 倍，超過自訂的 1.5 倍上限；重工也較多 |
+| thala 與直接派 subagent 的 5 組配對中，完成度較好（[來源](https://github.com/hamanpaul/paulsha-thala/blob/main/docs/m5-exit-report.md)） | 樣本小，而且 thala 唯一撤回的一題沒算進配對，對它有利；成本是 2.9 倍，超過自訂的 1.5 倍上限，重工也較多 |
 
 ---
 
