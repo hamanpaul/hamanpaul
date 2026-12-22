@@ -6,11 +6,11 @@
     "quality_profile": "showcase",
     "viewBox": [
       1280,
-      650
+      810
     ],
     "repository": {
       "url": "https://github.com/hamanpaul/hamanpaul",
-      "revision": "62fe5bc33f2c9e0c75ed58aa049bb6c632c8b644",
+      "revision": "d4b574f10456377ca4567ea835d535bb2f86c87e",
       "provider": "github"
     }
   },
@@ -22,7 +22,7 @@
       "sublabel": "執行器類別；不是同一個程序",
       "pos": [
         670,
-        30
+        190
       ],
       "size": [
         220,
@@ -48,7 +48,7 @@
       "sublabel": "工作生命週期與派工權威",
       "pos": [
         350,
-        30
+        190
       ],
       "size": [
         220,
@@ -74,7 +74,7 @@
       "sublabel": "Issue、PR 與遠端變更證據",
       "pos": [
         30,
-        190
+        30
       ],
       "size": [
         220,
@@ -100,7 +100,7 @@
       "sublabel": "實體裝置與原始輸出",
       "pos": [
         350,
-        490
+        650
       ],
       "size": [
         220,
@@ -121,7 +121,7 @@
       "sublabel": "結果連結的長期經驗",
       "pos": [
         990,
-        30
+        190
       ],
       "size": [
         220,
@@ -147,7 +147,7 @@
       "sublabel": "實機 reboot / soak 測試",
       "pos": [
         30,
-        350
+        510
       ],
       "size": [
         220,
@@ -168,7 +168,7 @@
       "sublabel": "隔離評測，不是正式維護",
       "pos": [
         990,
-        190
+        350
       ],
       "size": [
         220,
@@ -194,7 +194,7 @@
       "sublabel": "領域步驟、解析與 evaluate()",
       "pos": [
         670,
-        350
+        510
       ],
       "size": [
         220,
@@ -225,7 +225,7 @@
       "sublabel": "變更完整性與 repo policy",
       "pos": [
         30,
-        30
+        190
       ],
       "size": [
         220,
@@ -251,7 +251,7 @@
       "sublabel": "UART 仲裁、WAL 與實體證據",
       "pos": [
         350,
-        350
+        510
       ],
       "size": [
         220,
@@ -272,7 +272,7 @@
       "sublabel": "人類操作與整合入口",
       "pos": [
         350,
-        190
+        350
       ],
       "size": [
         220,
@@ -298,7 +298,7 @@
       "sublabel": "測試執行、證據與報告",
       "pos": [
         670,
-        190
+        350
       ],
       "size": [
         220,
@@ -316,6 +316,32 @@
           "end_line": 1
         }
       ]
+    },
+    {
+      "id": "thala",
+      "type": "backend",
+      "label": "paulsha-thala",
+      "sublabel": "接替 Cortex 的派工核心",
+      "pos": [
+        350,
+        30
+      ],
+      "size": [
+        220,
+        80
+      ],
+      "sources": [
+        {
+          "path": "docs/evidence/thala-definition.txt",
+          "line": 1,
+          "end_line": 1
+        },
+        {
+          "path": "docs/evidence/thala.txt",
+          "line": 1,
+          "end_line": 3
+        }
+      ]
     }
   ],
   "boundaries": [],
@@ -327,7 +353,7 @@
       "label": "匯入工作紀錄",
       "labelAt": [
         940,
-        48
+        208
       ]
     },
     {
@@ -335,11 +361,11 @@
       "from": "agents",
       "to": "testpilot",
       "label": "可呼叫測試 CLI",
+      "variant": "dashed",
       "labelAt": [
         780,
-        155
-      ],
-      "variant": "dashed"
+        315
+      ]
     },
     {
       "id": "cortex-dispatch",
@@ -353,7 +379,8 @@
       "from": "cortex",
       "to": "policy",
       "label": "preflight adapter",
-      "variant": "security"
+      "variant": "security",
+      "labelDy": 32
     },
     {
       "id": "cortex-remote",
@@ -366,7 +393,11 @@
       "from": "github",
       "to": "policy",
       "label": "PR CI（依設定）",
-      "variant": "security"
+      "variant": "security",
+      "labelAt": [
+        140,
+        155
+      ]
     },
     {
       "id": "hardware-transport",
@@ -375,7 +406,7 @@
       "label": "獨占 UART 通訊",
       "labelAt": [
         460,
-        467
+        622
       ]
     },
     {
@@ -392,7 +423,7 @@
       "label": "回灌經驗脈絡",
       "labelAt": [
         940,
-        15
+        175
       ]
     },
     {
@@ -420,7 +451,43 @@
       "label": "執行步驟、採用判定",
       "labelAt": [
         780,
-        315
+        475
+      ]
+    },
+    {
+      "id": "thala-dispatch",
+      "from": "thala",
+      "to": "agents",
+      "label": "隔離啟動 CLI",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          780,
+          70
+        ]
+      ],
+      "labelAt": [
+        680,
+        58
+      ]
+    },
+    {
+      "id": "thala-remote",
+      "from": "thala",
+      "to": "github",
+      "label": "讀取 Issue／PR"
+    },
+    {
+      "id": "thala-succession",
+      "from": "thala",
+      "to": "cortex",
+      "label": "接替",
+      "variant": "dashed",
+      "labelAt": [
+        460,
+        155
       ]
     }
   ],
@@ -429,7 +496,7 @@
       "dot": "cyan",
       "title": "責任分離",
       "items": [
-        "Shell 提供入口；Cortex 控制工作進度；Agent 執行任務。"
+        "Shell 提供入口；Cortex 與接替它的 Thala 控制工作進度；Agent 執行任務。"
       ]
     },
     {

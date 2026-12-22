@@ -3,7 +3,7 @@
   "document_type": "architecture-facts",
   "repository": {
     "url": "https://github.com/hamanpaul/hamanpaul",
-    "revision": "62fe5bc33f2c9e0c75ed58aa049bb6c632c8b644"
+    "revision": "d4b574f10456377ca4567ea835d535bb2f86c87e"
   },
   "scope": {
     "name": "公開工程生態的責任與代表性接點；非單一部署拓撲",
@@ -293,6 +293,30 @@
           "claim": "Plugin-based host framework；在 core-owned path 協調測試生命週期、保存 evidence/trace 和 plugin evaluate() 產生的 canonical verdict。"
         }
       ]
+    },
+    {
+      "id": "thala",
+      "label": "paulsha-thala",
+      "type": "backend",
+      "sublabel": "接替 Cortex 的派工核心",
+      "responsibility": "編排多家 AI agents 完成規劃、實作、獨立審查、測試 gate 與合併；以 SQLite /state 為工作狀態的單一權威。README 宣告取代 paulsha-cortex，不代表切換已完成。",
+      "basis": "declared",
+      "evidence": [
+        {
+          "path": "docs/evidence/thala-definition.txt",
+          "line": 1,
+          "end_line": 1,
+          "excerpt_sha256": "0c9f14c903438d6fc50eb09417d2ad865f8ecc5fc32ce1e16cd3aeadea6767d6",
+          "claim": "編排多家 AI agents 完成規劃、實作、獨立審查、測試 gate 與合併；以 SQLite /state 為工作狀態的單一權威。README 宣告取代 paulsha-cortex，不代表切換已完成。"
+        },
+        {
+          "path": "docs/evidence/thala.txt",
+          "line": 1,
+          "end_line": 3,
+          "excerpt_sha256": "674b0cd8ba30bc4f9904e399ef94396a4e8aea708288cdaae01817ac3b40d769",
+          "claim": "編排多家 AI agents 完成規劃、實作、獨立審查、測試 gate 與合併；以 SQLite /state 為工作狀態的單一權威。README 宣告取代 paulsha-cortex，不代表切換已完成。"
+        }
+      ]
     }
   ],
   "boundaries": [],
@@ -552,6 +576,63 @@
           "claim": "Core 執行 plugin 測試生命週期並保存 plugin evaluate() 的 canonical verdict；可選 agent intervention 不等於通過。"
         }
       ]
+    },
+    {
+      "id": "thala-dispatch",
+      "from": "thala",
+      "to": "agents",
+      "label": "隔離啟動 CLI",
+      "variant": "emphasis",
+      "basis": "declared",
+      "evidence": [
+        {
+          "path": "docs/evidence/thala-launch.txt",
+          "line": 1,
+          "end_line": 1,
+          "excerpt_sha256": "b7461c43c2f54f10378f772bc1890f1217eacb176bec7316209dc3426cf2d7ab",
+          "claim": "Thala 為每個 job 租用 UID、建立隔離 worktree，再由 job-wrapper 降權執行 Agent CLI。"
+        }
+      ]
+    },
+    {
+      "id": "thala-remote",
+      "from": "thala",
+      "to": "github",
+      "label": "讀取 Issue／PR",
+      "basis": "observed",
+      "evidence": [
+        {
+          "path": "docs/evidence/thala-forge-endpoint.txt",
+          "line": 1,
+          "end_line": 45,
+          "excerpt_sha256": "8038d395df956fa7f8461f11e5342e84bea4f5ca6850ee3812ebdffd897f3e47",
+          "claim": "端點限 rate_limit、單一 issue 與單一 PR。"
+        },
+        {
+          "path": "docs/evidence/thala-forge.txt",
+          "line": 1,
+          "end_line": 10,
+          "excerpt_sha256": "b54680037ad8472b9c6bfbaaec838103e481a5bed057741f1d7c0a5c44d20dae",
+          "claim": "forge worker 以 gh api 呼叫端點，未帶寫入方法。"
+        }
+      ]
+    },
+    {
+      "id": "thala-succession",
+      "from": "thala",
+      "to": "cortex",
+      "label": "接替",
+      "variant": "dashed",
+      "basis": "declared",
+      "evidence": [
+        {
+          "path": "docs/evidence/thala.txt",
+          "line": 1,
+          "end_line": 3,
+          "excerpt_sha256": "674b0cd8ba30bc4f9904e399ef94396a4e8aea708288cdaae01817ac3b40d769",
+          "claim": "Thala README 宣告為取代 paulsha-cortex 的全新工作編排核心。"
+        }
+      ]
     }
   ],
   "unknowns": [
@@ -574,6 +655,11 @@
       "id": "pages-publication",
       "question": "GitHub Pages 是否已從此 repo 的 main /docs 發布？",
       "impact": "本次不改 Pages 設定；index.html 可下載後直接 file:// 開啟，README 的相對連結不是已發布網站承諾。"
+    },
+    {
+      "id": "thala-cutover",
+      "question": "操作入口、長期經驗與 policy gate 是否已從 Cortex 改接 Thala？",
+      "impact": "圖中只畫 Thala 公開來源已支持的接點；未畫的連線不代表不存在，也不宣稱已完成切換。"
     }
   ],
   "conflicts": []

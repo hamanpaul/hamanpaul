@@ -40,7 +40,7 @@ flowchart LR
 | 哪個模型適合修這類 bug？ | [PatchMUD](https://github.com/hamanpaul/paulsha-patchmud) 把軟體 issue 做成能重玩的關卡，用測試結果和成本比較 coding agent。 |
 | 合併前，誰核對文件、版號與分支？ | [Conventions](https://github.com/hamanpaul/paulsha-conventions) 把跨專案共用的規則做成自動檢查。 |
 
-**多一層派工，值得嗎？** [Thala 的 M5 實驗](https://github.com/hamanpaul/paulsha-thala/blob/d5546dd0fb9b59e717279c8ce64cc56034b241fb/docs/m5-exit-report.md#L24-L40)有 5 組配對。Thala 完成度較好，重工也較多，標準化成本是直接指派子代理的 **2.9 倍**，超過我訂的 1.5 倍上限。唯一撤回、成本最高的那題沒算進配對，結果對 Thala 有利。
+**多一層派工，值得嗎？** [Thala 的 M5 實驗](https://github.com/hamanpaul/paulsha-thala/blob/d5546dd0fb9b59e717279c8ce64cc56034b241fb/docs/m5-exit-report.md#L24-L41)有 5 組配對。Thala 完成度較好，重工也較多，標準化成本是直接指派子代理的 **2.9 倍**，超過我訂的 1.5 倍上限。唯一撤回、成本最高的那題沒算進配對，結果對 Thala 有利。另外，5 組裡有 2 組的對照組沒通過整合檢查，也沒有合併。
 
 <details>
 <summary>同一個模型，我為什麼讓它排筆記，卻不讓它決定驗收？</summary>
@@ -58,7 +58,7 @@ flowchart LR
 
 ---
 
-[Thala 功能導覽](https://github.com/hamanpaul/paulsha-thala/tree/main/docs/architecture) · [Cortex 時期的架構圖](https://hamanpaul.github.io/hamanpaul/)
+[Thala 功能導覽](https://github.com/hamanpaul/paulsha-thala/tree/main/docs/architecture) · [這些工具怎麼接在一起](https://hamanpaul.github.io/hamanpaul/)
 
 <details>
 <summary>架構圖的來源與重建方式</summary>

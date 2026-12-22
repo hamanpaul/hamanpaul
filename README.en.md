@@ -39,7 +39,7 @@ The [fix](https://github.com/hamanpaul/serialwrap/pull/163) started capturing ou
 | Which model should tackle this kind of bug? | [PatchMUD](https://github.com/hamanpaul/paulsha-patchmud) turns issues into replayable challenges and compares coding agents on test results and cost. |
 | Who checks the docs, version, and branch before a merge? | [Conventions](https://github.com/hamanpaul/paulsha-conventions) runs shared checks across my repositories. |
 
-**Does orchestration pay off?** In [five matched pairs from Thala's M5 experiment](https://github.com/hamanpaul/paulsha-thala/blob/d5546dd0fb9b59e717279c8ce64cc56034b241fb/docs/m5-exit-report.md#L24-L40), Thala did better on completion but needed more rework. Normalized cost was **2.9×** that of direct subagent assignment, above my 1.5× ceiling. The comparison favored Thala because it left out its only withdrawn task, also its most expensive one.
+**Does orchestration pay off?** In [five matched pairs from Thala's M5 experiment](https://github.com/hamanpaul/paulsha-thala/blob/d5546dd0fb9b59e717279c8ce64cc56034b241fb/docs/m5-exit-report.md#L24-L41), Thala did better on completion but needed more rework. Normalized cost was **2.9×** that of direct subagent assignment, above my 1.5× ceiling. The comparison favored Thala because it left out its only withdrawn task, also its most expensive one. In two of the five pairs, the direct-assignment run failed its integration gate and was never merged.
 
 <details>
 <summary>Why let a model rank notes but keep it out of acceptance decisions?</summary>
@@ -57,7 +57,7 @@ In [Hippo's offline experiment](https://github.com/hamanpaul/paulsha-hippo/blob/
 
 ---
 
-[Thala architecture guide](https://github.com/hamanpaul/paulsha-thala/tree/main/docs/architecture) · [Cortex-era architecture map](https://hamanpaul.github.io/hamanpaul/)
+[Thala architecture guide](https://github.com/hamanpaul/paulsha-thala/tree/main/docs/architecture) · [How the tools fit together](https://hamanpaul.github.io/hamanpaul/)
 
 <details>
 <summary>Sources and build instructions for the map</summary>
