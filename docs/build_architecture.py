@@ -22,7 +22,7 @@ TYPES = {'frontend','backend','database','cloud','security','messagebus','extern
 BASES = {'observed','declared','inferred'}
 ID = re.compile(r'^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$')
 SHA = re.compile(r'^[0-9a-f]{40}$')
-ALLOWED_REPOS = {'hamanpaul','paulshaclaw','paulsha-cortex','paulsha-hippo','paulsha-conventions','testpilot-core','serialwrap','paulsha-patchmud','log-generator','ask-bridge','new-project-template','.github'}
+ALLOWED_REPOS = {'hamanpaul','paulshaclaw','paulsha-cortex','paulsha-thala','paulsha-hippo','paulsha-conventions','testpilot-core','serialwrap','paulsha-patchmud','log-generator','ask-bridge','new-project-template','.github'}
 
 
 def run(*args: str, cwd: Path = ROOT) -> bytes:

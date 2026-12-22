@@ -1,0 +1,3 @@
+# paulsha-thala
+
+> 取代 `paulsha-cortex` 的全新 AI agent 工作編排核心：Rust＋SQLite、單一狀態權威、Linux 與 Windows 並行、單一 Docker 容器部署並在容器內自我開發。

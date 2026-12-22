@@ -231,6 +231,56 @@
       "end_line": 88,
       "snapshot": "docs/evidence/testpilot-verdict.txt",
       "sha256": "1c9955c9fdc838534e9a51e1f8a241d6b0559a5447ef2293948fa3a13f27d9fd"
+    },
+    {
+      "id": "thala",
+      "repository": "https://github.com/hamanpaul/paulsha-thala",
+      "revision": "d5546dd0fb9b59e717279c8ce64cc56034b241fb",
+      "path": "README.md",
+      "line": 1,
+      "end_line": 3,
+      "snapshot": "docs/evidence/thala.txt",
+      "sha256": "674b0cd8ba30bc4f9904e399ef94396a4e8aea708288cdaae01817ac3b40d769"
+    },
+    {
+      "id": "thala-definition",
+      "repository": "https://github.com/hamanpaul/paulsha-thala",
+      "revision": "d5546dd0fb9b59e717279c8ce64cc56034b241fb",
+      "path": "docs/architecture/README.md",
+      "line": 6,
+      "end_line": 6,
+      "snapshot": "docs/evidence/thala-definition.txt",
+      "sha256": "0c9f14c903438d6fc50eb09417d2ad865f8ecc5fc32ce1e16cd3aeadea6767d6"
+    },
+    {
+      "id": "thala-forge",
+      "repository": "https://github.com/hamanpaul/paulsha-thala",
+      "revision": "d5546dd0fb9b59e717279c8ce64cc56034b241fb",
+      "path": "crates/thala-daemon/src/github.rs",
+      "line": 118,
+      "end_line": 127,
+      "snapshot": "docs/evidence/thala-forge.txt",
+      "sha256": "b54680037ad8472b9c6bfbaaec838103e481a5bed057741f1d7c0a5c44d20dae"
+    },
+    {
+      "id": "thala-forge-endpoint",
+      "repository": "https://github.com/hamanpaul/paulsha-thala",
+      "revision": "d5546dd0fb9b59e717279c8ce64cc56034b241fb",
+      "path": "crates/thala-daemon/src/github.rs",
+      "line": 1040,
+      "end_line": 1084,
+      "snapshot": "docs/evidence/thala-forge-endpoint.txt",
+      "sha256": "8038d395df956fa7f8461f11e5342e84bea4f5ca6850ee3812ebdffd897f3e47"
+    },
+    {
+      "id": "thala-launch",
+      "repository": "https://github.com/hamanpaul/paulsha-thala",
+      "revision": "d5546dd0fb9b59e717279c8ce64cc56034b241fb",
+      "path": "docs/architecture/README.md",
+      "line": 26,
+      "end_line": 26,
+      "snapshot": "docs/evidence/thala-launch.txt",
+      "sha256": "b7461c43c2f54f10378f772bc1890f1217eacb176bec7316209dc3426cf2d7ab"
     }
   ]
 }

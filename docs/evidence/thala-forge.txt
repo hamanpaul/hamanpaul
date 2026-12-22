@@ -1,0 +1,10 @@
+    fn command_for(&self, key: &ForgeObjectKey, etag: Option<&str>) -> Result<Command, ForgeError> {
+        let endpoint = endpoint_for(key)?;
+        let mut command = Command::new(&self.executable);
+        command.arg("api").arg("--include");
+        if let Some(etag) = etag {
+            command.arg("-H").arg(format!("If-None-Match: {etag}"));
+        }
+        command
+            .arg(endpoint)
+            .env_clear()

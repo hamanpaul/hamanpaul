@@ -1,0 +1,45 @@
+fn endpoint_for(key: &ForgeObjectKey) -> Result<String, ForgeError> {
+    if key.0 == "provider:github" {
+        return Ok("rate_limit".into());
+    }
+    if let Some(value) = key.0.strip_prefix("issue:") {
+        let Some((repo, number)) = value.rsplit_once('#') else {
+            return Err(ForgeError::Spawn("issue forge key missing number".into()));
+        };
+        if repo.is_empty()
+            || repo.split('/').count() != 2
+            || repo
+                .split('/')
+                .any(|segment| segment.is_empty() || segment.contains(".."))
+        {
+            return Err(ForgeError::Spawn(
+                "issue forge key repository invalid".into(),
+            ));
+        }
+        if number.is_empty() || !number.bytes().all(|byte| byte.is_ascii_digit()) {
+            return Err(ForgeError::Spawn("issue forge key number invalid".into()));
+        }
+        let number = number
+            .parse::<u64>()
+            .map_err(|_| ForgeError::Spawn("issue forge key number invalid".into()))?;
+        return Ok(format!("repos/{repo}/issues/{number}"));
+    }
+    let Some(value) = key.0.strip_prefix("pr:") else {
+        return Err(ForgeError::Spawn("未知的 forge 物件 key".into()));
+    };
+    let Some((repo, number)) = value.rsplit_once('#') else {
+        return Err(ForgeError::Spawn("PR forge key 缺少號碼".into()));
+    };
+    let number = number
+        .parse::<u64>()
+        .map_err(|_| ForgeError::Spawn("PR forge key 號碼不合法".into()))?;
+    if repo.is_empty()
+        || repo.split('/').count() != 2
+        || repo
+            .split('/')
+            .any(|segment| segment.is_empty() || segment.contains(".."))
+    {
+        return Err(ForgeError::Spawn("PR forge key repo 不合法".into()));
+    }
+    Ok(format!("repos/{repo}/pulls/{number}"))
+}
